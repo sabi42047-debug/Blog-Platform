@@ -1,0 +1,6 @@
+{
+  "name": "Folio",
+  "description": "An independent editorial blogging platform for long-form essays, commentary, and reader discussion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

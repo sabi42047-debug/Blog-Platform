@@ -1,1 +1,83 @@
+Blog Platform
+A full-stack blog platform for creating, publishing, and discussing articles. It includes user authentication, post management, category filtering, search, and comments.
 
+Features
+User registration and login
+Session-based authentication with bearer tokens
+Create, edit, and delete blog posts
+Browse posts by category
+Search posts by title, subtitle, content, or author
+Filter posts by author
+Comment on posts
+Delete your own comments
+Estimated article reading time
+Responsive React interface
+SQLite persistence
+Tech Stack
+React 19
+TypeScript
+Vite
+Tailwind CSS
+Express
+Better SQLite3
+Node.js
+Bun
+Getting Started
+Prerequisites
+Node.js 18 or newer
+Bun
+Installation
+bash
+git clone https://github.com/sabi42047-debug/Blog-Platform.git
+cd Blog-Platform
+bun install
+Environment Variables
+Copy .env.example to .env and configure it:
+
+bash
+cp .env.example .env
+Example:
+
+env
+SESSION_SECRET=your-secure-random-secret
+PORT=3000
+Run Locally
+bash
+bun run dev
+Open http://localhost:3000.
+
+Production Build
+bash
+bun run build
+bun start
+The server serves the generated Vite build from the dist directory.
+
+API Overview
+Method	Endpoint	Description
+GET	/api/health	Check server health
+POST	/api/auth/register	Register a user
+POST	/api/auth/login	Log in
+GET	/api/auth/me	Get the current user
+GET	/api/posts	List posts
+GET	/api/posts/:id	Get a post and its comments
+POST	/api/posts	Create a post
+PUT	/api/posts/:id	Update a post
+DELETE	/api/posts/:id	Delete a post
+POST	/api/posts/:id/comments	Add a comment
+DELETE	/api/comments/:id	Delete a comment
+Project Structure
+Text
+Blog-Platform/
+├── src/
+│   ├── components/   # Reusable React components
+│   ├── assets/       # Static frontend assets
+│   ├── App.tsx       # Main application
+│   ├── api.ts        # API client
+│   └── types.ts      # Shared frontend types
+├── server/
+│   └── db.ts         # SQLite database setup
+├── data/             # SQLite database files
+├── server.ts         # Express server and API routes
+├── index.html
+├── package.json
+└── vite.config.ts

@@ -1,79 +1,121 @@
-Blog Platform
-A full-stack blog platform for creating, publishing, and discussing articles. It includes user authentication, post management, category filtering, search, and comments.
+# Blog Platform
 
-Features
-User registration and login
-Session-based authentication with bearer tokens
-Create, edit, and delete blog posts
-Browse posts by category
-Search posts by title, subtitle, content, or author
-Filter posts by author
-Comment on posts
-Delete your own comments
-Estimated article reading time
-Responsive React interface
-SQLite persistence
-Tech Stack
-React 19
-TypeScript
-Vite
-Tailwind CSS
-Express
-Better SQLite3
-Node.js
-Bun
-Getting Started
-Prerequisites
-Node.js 18 or newer
-Bun
-Installation
-bash
+A full-stack blog platform for creating, publishing, browsing, searching, and discussing articles. It provides authentication, category filtering, user profiles, comments, and a responsive interface.
+
+## Features
+
+- User registration and login
+- Secure session-based authentication
+- Create, edit, and delete blog posts
+- Browse posts by category
+- Search posts by title, subtitle, content, or author
+- Filter posts by author
+- Add comments to posts
+- Delete your own comments
+- Estimated article reading time
+- Responsive React interface
+- SQLite persistence
+
+## Tech Stack
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- Express
+- Better SQLite3
+- Node.js
+- Bun
+
+## Prerequisites
+
+- Node.js 18 or newer
+- Bun
+
+## Installation
+
+Clone the repository:
+
+```bash
 git clone https://github.com/sabi42047-debug/Blog-Platform.git
 cd Blog-Platform
+```
+
+Install dependencies:
+
+```bash
 bun install
-Environment Variables
-Copy .env.example to .env and configure it:
+```
 
-bash
+## Configuration
+
+Create a `.env` file in the project root:
+
+```bash
 cp .env.example .env
-Example:
+```
 
-env
+Add the required values:
+
+```env
 SESSION_SECRET=your-secure-random-secret
 PORT=3000
-Run Locally
-bash
+```
+
+Never commit your real environment variables or session secret.
+
+## Running the Application
+
+Start the development server:
+
+```bash
 bun run dev
-Open http://localhost:3000.
+```
 
-Production Build
-bash
+Open <http://localhost:3000> in your browser.
+
+## Production Build
+
+Build the frontend and prepare the application:
+
+```bash
 bun run build
-bun start
-The server serves the generated Vite build from the dist directory.
+```
 
-API Overview
-Method	Endpoint	Description
-GET	/api/health	Check server health
-POST	/api/auth/register	Register a user
-POST	/api/auth/login	Log in
-GET	/api/auth/me	Get the current user
-GET	/api/posts	List posts
-GET	/api/posts/:id	Get a post and its comments
-POST	/api/posts	Create a post
-PUT	/api/posts/:id	Update a post
-DELETE	/api/posts/:id	Delete a post
-POST	/api/posts/:id/comments	Add a comment
-DELETE	/api/comments/:id	Delete a comment
-Project Structure
-Text
+Start the production server:
+
+```bash
+bun start
+```
+
+The Express server serves the generated Vite application from the `dist` directory.
+
+## API Overview
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/api/health` | Check server health |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Log in |
+| GET | `/api/auth/me` | Get the current authenticated user |
+| GET | `/api/posts` | List posts |
+| GET | `/api/posts/:id` | Get a post and its comments |
+| POST | `/api/posts` | Create a post |
+| PUT | `/api/posts/:id` | Update a post |
+| DELETE | `/api/posts/:id` | Delete a post |
+| POST | `/api/posts/:id/comments` | Add a comment |
+| DELETE | `/api/comments/:id` | Delete a comment |
+
+## Project Structure
+
+```text
 Blog-Platform/
 ├── src/
 │   ├── components/   # Reusable React components
 │   ├── assets/       # Static frontend assets
-│   ├── App.tsx       # Main application
+│   ├── App.tsx       # Main application component
 │   ├── api.ts        # API client
-│   └── types.ts      # Shared frontend types
+│   └── types.ts      # Shared TypeScript types
 ├── server/
 │   └── db.ts         # SQLite database setup
 ├── data/             # SQLite database files
@@ -81,3 +123,15 @@ Blog-Platform/
 ├── index.html
 ├── package.json
 └── vite.config.ts
+```
+
+## Development Notes
+
+- SQLite data is stored locally in the `data` directory.
+- Authentication state is maintained through server sessions.
+- API endpoints that modify posts or comments require authentication.
+- The frontend is built with Vite and can communicate with the Express API in development or production.
+
+## License
+
+This project currently does not include a license file. Add a license if you intend to publish or distribute the project publicly.
